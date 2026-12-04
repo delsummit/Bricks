@@ -14,28 +14,31 @@ struct LegalDocumentView: View {
     }
 
     var body: some View {
-        Group {
-            switch viewModel.state {
-            case .loading:
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
-            case .loaded(let content):
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Layout.spacing) {
-                        Text(content.updatedText)
-                            .font(Typography.footnote)
-                            .foregroundStyle(.textSecondary)
-                        Text(content.body)
-                            .font(Typography.body)
-                            .foregroundStyle(.textPrimary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(Layout.padding)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Layout.spacing) {
+                // The title is content, not a navigation-bar large title: the paywall hides the bar, so a
+                // bar title animates on its own during push / pop and can vanish after a cancelled back swipe.
+                Text(viewModel.title)
+                    .font(Typography.documentTitle)
+                    .foregroundStyle(.textHeading)
+                    .accessibilityAddTraits(.isHeader)
+                switch viewModel.state {
+                case .loading:
+                    ProgressView().frame(maxWidth: .infinity)
+                case .loaded(let content):
+                    Text(content.updatedText)
+                        .font(Typography.footnote)
+                        .foregroundStyle(.textSecondary)
+                    Text(content.body)
+                        .font(Typography.body)
+                        .foregroundStyle(.textPrimary)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Layout.padding)
         }
         .background(Color.backgroundPrimary.ignoresSafeArea())
-        .navigationTitle(viewModel.title)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .task { await viewModel.load() }
     }

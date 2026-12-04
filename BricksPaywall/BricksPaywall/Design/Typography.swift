@@ -1,6 +1,8 @@
 import SwiftUI
 
 enum Typography {
+    /// 34/41 Bold, the system large-title look.
+    static let documentTitle = Font.largeTitle.bold()
     /// 22/28 Bold.
     static let screenTitle = Font.title2.bold()
     /// 15/20 Regular.
