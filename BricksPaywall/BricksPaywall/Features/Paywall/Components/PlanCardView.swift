@@ -1,0 +1,81 @@
+import SwiftUI
+
+struct PlanCardView: View {
+    private enum Layout {
+        // Figma: plan card, padding 12, selector 24, gaps 8 / 2, border 2.
+        static let padding: CGFloat = 12
+        static let spacing: CGFloat = 8
+        static let textSpacing: CGFloat = 2
+        static let selectorSize: CGFloat = 24
+        static let borderWidth: CGFloat = 2
+    }
+
+    let option: PlanOption
+    let isSelected: Bool
+    let onSelect: () -> Void
+
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        Button(action: onSelect) {
+            HStack(spacing: Layout.spacing) {
+                Image(isSelected ? ImageAsset.selectorChecked : ImageAsset.selectorEmpty)
+                    .frame(width: Layout.selectorSize, height: Layout.selectorSize)
+                VStack(alignment: .leading, spacing: Layout.textSpacing) {
+                    HStack(spacing: Layout.spacing) {
+                        Text(option.title)
+                            .font(Typography.headline)
+                            .foregroundStyle(.textPrimary)
+                        if let badge = option.badge { BadgeView(text: badge) }
+                    }
+                    HStack(spacing: Layout.spacing) {
+                        ForEach(Array(option.details.enumerated()), id: \.offset) { index, detail in
+                            if index > 0 {
+                                Image(ImageAsset.separatorVertical).accessibilityHidden(true)
+                            }
+                            Text(detail)
+                        }
+                    }
+                    .font(Typography.footnote)
+                    .foregroundStyle(.textSecondary)
+                }
+                Spacer(minLength: Layout.spacing)
+                Text(option.price)
+                    .font(Typography.headline)
+                    .foregroundStyle(.textPrimary)
+            }
+            .padding(Layout.padding)
+            .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: CornerRadius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: CornerRadius.card)
+                    .strokeBorder(Color.accentPrimary, lineWidth: Layout.borderWidth)
+                    .opacity(isSelected ? 1 : 0)
+            }
+            .contentShape(RoundedRectangle(cornerRadius: CornerRadius.card))
+        }
+        .buttonStyle(.plain)
+        .opacity(isEnabled || isSelected ? 1 : Opacity.disabled)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+private struct BadgeView: View {
+    private enum Layout {
+        // Figma: chip padding 8x2.
+        static let horizontalPadding: CGFloat = 8
+        static let verticalPadding: CGFloat = 2
+    }
+
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .textCase(.uppercase)
+            .font(Typography.badge)
+            .foregroundStyle(.textOnAccent)
+            .padding(.horizontal, Layout.horizontalPadding)
+            .padding(.vertical, Layout.verticalPadding)
+            .background(Color.accentPositive, in: RoundedRectangle(cornerRadius: CornerRadius.badge))
+    }
+}

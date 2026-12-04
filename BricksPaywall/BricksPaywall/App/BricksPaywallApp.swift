@@ -5,13 +5,27 @@
 //  Created by Rostyslav Mukoida on 04/12/2026.
 //
 
+import os
 import SwiftUI
 
 @main
 struct BricksPaywallApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            PaywallView(viewModel: PaywallViewModel(
+                plans: SubscriptionPlan.catalog,
+                purchaseService: PurchaseService(script: Self.purchaseScript),
+                documentService: LegalDocumentService(),
+                haptics: HapticsEngine(),
+                priceFormatter: PriceFormatter(locale: StubStorefront.locale),
+                percentFormatter: PercentFormatter(locale: StubStorefront.locale),
+                // Stub: the app has no screen behind the paywall.
+                onClose: { Self.logger.info("Paywall closed") }
+            ))
         }
     }
+
+    /// First attempt fails, the retry succeeds: shows the error and the success state in one session.
+    private static let purchaseScript: [PurchaseOutcome] = [.failure, .success]
+    private static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "", category: "Paywall")
 }
