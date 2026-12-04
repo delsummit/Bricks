@@ -18,6 +18,6 @@ final class LegalDocumentService {
 
     func document(for kind: LegalDocumentKind) async -> LegalDocument {
         try? await Task.sleep(for: latency)
-        return LegalDocument(kind: kind, updatedAt: updatedAt, body: kind.body)
+        return LegalDocument(updatedAt: updatedAt, body: kind.body)
     }
 }
