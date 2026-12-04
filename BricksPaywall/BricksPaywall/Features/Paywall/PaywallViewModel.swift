@@ -1,0 +1,111 @@
+import Combine
+import Foundation
+
+final class PaywallViewModel: ObservableObject {
+    let planOptions: [PlanOption]
+    let advantages: [PaywallAdvantage] = PaywallAdvantage.allCases
+    let documents: [LegalDocumentKind] = LegalDocumentKind.allCases
+
+    @Published private(set) var selectedPlanID: SubscriptionPlan.ID?
+    @Published private(set) var purchaseState: PurchaseState = .idle
+    @Published var alert: PaywallAlert?
+    /// `NavigationStack` path of the pushed legal documents.
+    @Published var path: [LegalDocumentKind] = []
+
+    private let plans: [SubscriptionPlan]
+    private let purchaseService: PurchaseService
+    private let documentService: LegalDocumentService
+    private let haptics: HapticsPlaying
+    private let onClose: () -> Void
+
+    var isPurchasing: Bool { purchaseState == .purchasing }
+    var canSelectPlan: Bool { purchaseState == .idle }
+    var canPurchase: Bool { purchaseState == .idle && selectedPlanID != nil }
+    var ctaTitle: String {
+        purchaseState == .purchased ? L10n.Paywall.subscribedButton : L10n.Paywall.continueButton
+    }
+    var isAlertPresented: Bool {
+        get { alert != nil }
+        set { if !newValue, alert != nil { alert = nil } }
+    }
+
+    init(
+        plans: [SubscriptionPlan],
+        purchaseService: PurchaseService,
+        documentService: LegalDocumentService,
+        haptics: HapticsPlaying,
+        priceFormatter: PriceFormatter,
+        percentFormatter: PercentFormatter,
+        onClose: @escaping () -> Void
+    ) {
+        self.plans = plans
+        self.purchaseService = purchaseService
+        self.documentService = documentService
+        self.haptics = haptics
+        self.onClose = onClose
+        self.planOptions = plans.map { Self.option(for: $0, priceFormatter: priceFormatter, percentFormatter: percentFormatter) }
+        self.selectedPlanID = plans.first(where: \.isBestValue)?.id ?? plans.first?.id
+    }
+
+    func selectPlan(_ id: SubscriptionPlan.ID) {
+        guard canSelectPlan, id != selectedPlanID, plans.contains(where: { $0.id == id }) else { return }
+        selectedPlanID = id
+        haptics.play(.selection)
+    }
+
+    func purchase() async {
+        guard canPurchase, let plan = plans.first(where: { $0.id == selectedPlanID }) else { return }
+        purchaseState = .purchasing
+        do {
+            try await purchaseService.purchase(plan)
+            purchaseState = .purchased
+            haptics.play(.success)
+            alert = .purchaseSucceeded
+        } catch {
+            purchaseState = .idle
+            haptics.play(.failure)
+            alert = .purchaseFailed
+        }
+    }
+
+    func openDocument(_ kind: LegalDocumentKind) {
+        guard !isPurchasing else { return }
+        path.append(kind)
+    }
+
+    func close() {
+        guard !isPurchasing else { return }
+        onClose()
+    }
+
+    func makeDocumentViewModel(for kind: LegalDocumentKind) -> LegalDocumentViewModel {
+        LegalDocumentViewModel(kind: kind, service: documentService)
+    }
+
+    private static func option(
+        for plan: SubscriptionPlan,
+        priceFormatter: PriceFormatter,
+        percentFormatter: PercentFormatter
+    ) -> PlanOption {
+        var details: [String] = []
+        if let days = plan.freeTrialDays {
+            details.append(plan.period == .year
+                ? L10n.Paywall.Plan.trialThenYearly(days: days)
+                : L10n.Paywall.Plan.trialThenMonthly(days: days))
+        }
+        if plan.period.months > 1 {
+            details.append(L10n.Paywall.Plan.pricePerMonth(
+                priceFormatter.string(from: plan.pricePerMonth, currencyCode: plan.currencyCode)))
+        }
+        if let savings = plan.savings {
+            details.append(L10n.Paywall.Plan.savings(percentFormatter.string(fromFraction: savings)))
+        }
+        return PlanOption(
+            id: plan.id,
+            title: plan.period == .year ? L10n.Paywall.Plan.yearly : L10n.Paywall.Plan.monthly,
+            badge: plan.isBestValue ? L10n.Paywall.Plan.bestValue : nil,
+            details: details,
+            price: priceFormatter.string(from: plan.price, currencyCode: plan.currencyCode)
+        )
+    }
+}
