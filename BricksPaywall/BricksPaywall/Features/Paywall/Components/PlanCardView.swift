@@ -15,35 +15,48 @@ struct PlanCardView: View {
     let onSelect: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isAccessibilitySize: Bool { dynamicTypeSize.isAccessibilitySize }
+
+    /// Horizontal at regular sizes; vertical at accessibility sizes, so no word is broken mid-way.
+    private var flow: AnyLayout {
+        isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Layout.spacing))
+            : AnyLayout(HStackLayout(spacing: Layout.spacing))
+    }
 
     var body: some View {
         Button(action: onSelect) {
-            HStack(spacing: Layout.spacing) {
+            HStack(alignment: isAccessibilitySize ? .top : .center, spacing: Layout.spacing) {
                 Image(isSelected ? ImageAsset.selectorChecked : ImageAsset.selectorEmpty)
                     .frame(width: Layout.selectorSize, height: Layout.selectorSize)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Layout.textSpacing) {
-                    HStack(spacing: Layout.spacing) {
-                        Text(option.title)
-                            .font(Typography.headline)
-                            .foregroundStyle(.textPrimary)
-                        if let badge = option.badge { BadgeView(text: badge) }
-                    }
-                    HStack(spacing: Layout.spacing) {
-                        ForEach(Array(option.details.enumerated()), id: \.offset) { index, detail in
-                            if index > 0 {
-                                Image(ImageAsset.separatorVertical).accessibilityHidden(true)
-                            }
-                            Text(detail)
+                flow {
+                    VStack(alignment: .leading, spacing: Layout.textSpacing) {
+                        flow {
+                            Text(option.title)
+                                .font(Typography.headline)
+                                .foregroundStyle(.textPrimary)
+                            if let badge = option.badge { BadgeView(text: badge) }
                         }
+                        flow {
+                            ForEach(Array(option.details.enumerated()), id: \.offset) { index, detail in
+                                if index > 0, !isAccessibilitySize {
+                                    Image(ImageAsset.separatorVertical).accessibilityHidden(true)
+                                }
+                                Text(detail)
+                            }
+                        }
+                        .font(Typography.footnote)
+                        .foregroundStyle(.textSecondary)
                     }
-                    .font(Typography.footnote)
-                    .foregroundStyle(.textSecondary)
+                    if !isAccessibilitySize { Spacer(minLength: Layout.spacing) }
+                    Text(option.price)
+                        .font(Typography.headline)
+                        .foregroundStyle(.textPrimary)
                 }
-                Spacer(minLength: Layout.spacing)
-                Text(option.price)
-                    .font(Typography.headline)
-                    .foregroundStyle(.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(Layout.padding)
             .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: CornerRadius.card))
@@ -75,12 +88,14 @@ private struct BadgeView: View {
         static let verticalPadding: CGFloat = 2
     }
 
+    @ScaledMetric(relativeTo: .caption2) private var fontSize = Typography.badgeSize
+
     let text: String
 
     var body: some View {
         Text(text)
             .textCase(.uppercase)
-            .font(Typography.badge)
+            .font(Typography.badge(size: fontSize))
             .foregroundStyle(.textOnAccent)
             .padding(.horizontal, Layout.horizontalPadding)
             .padding(.vertical, Layout.verticalPadding)

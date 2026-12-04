@@ -5,6 +5,8 @@ struct PurchaseButton: View {
         // Figma: "Button" h 54, padding 40x16.
         static let horizontalPadding: CGFloat = 40
         static let verticalPadding: CGFloat = 16
+        /// Keeps the CTA label on one line at the largest text sizes.
+        static let minimumTextScale: CGFloat = 0.8
     }
 
     let title: String
@@ -14,7 +16,7 @@ struct PurchaseButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Text(title).opacity(isLoading ? 0 : 1)
+                Text(title).lineLimit(1).minimumScaleFactor(Layout.minimumTextScale).opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
                         .tint(.textOnAccent)
