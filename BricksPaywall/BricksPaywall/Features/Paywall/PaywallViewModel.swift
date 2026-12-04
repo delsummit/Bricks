@@ -26,7 +26,7 @@ final class PaywallViewModel: ObservableObject {
     }
     var isAlertPresented: Bool {
         get { alert != nil }
-        set { if !newValue { alert = nil } }
+        set { if !newValue, alert != nil { alert = nil } }
     }
 
     init(

@@ -30,8 +30,10 @@ import Foundation
         #expect(PercentFormatter(locale: enUS).string(fromFraction: fraction) == "28%")
     }
 
-    @Test func documentDate() throws {
-        let date = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 4)))
+    @Test(arguments: [1_796_344_200.0, 1_796_427_000.0])
+    func documentDateIgnoresDeviceTimeZone(secondsSince1970: Double) {
+        // 2026-12-04T00:30:00Z and 2026-12-04T23:30:00Z
+        let date = Date(timeIntervalSince1970: secondsSince1970)
         #expect(DocumentDateFormatter(locale: enUS).string(from: date) == "Dec 4, 2026")
     }
 

@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import Testing
 @testable import BricksPaywall
@@ -32,6 +33,15 @@ import Testing
             onClose: { closes.count += 1 }
         )
         return SUT(viewModel: viewModel, haptics: haptics, closes: closes)
+    }
+
+    @Test func dismissingAbsentAlertDoesNotPublish() {
+        let vm = makeSUT().viewModel
+        var emissions = 0
+        let subscription = vm.objectWillChange.sink { emissions += 1 }
+        vm.isAlertPresented = false
+        #expect(emissions == 0)
+        subscription.cancel()
     }
 
     @Test func initialState() {

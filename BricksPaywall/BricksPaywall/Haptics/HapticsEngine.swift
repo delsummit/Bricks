@@ -44,15 +44,17 @@ final class HapticsEngine: HapticsPlaying {
 
     func play(_ feedback: HapticFeedback) {
         guard let engine else { return }
-        do {
-            // Starting before every play is cheap when already running and also recovers
-            // from auto-shutdown, interruptions and server resets, so no reset/stopped handlers.
-            try engine.start()
-            let events = Self.beats(for: feedback).map { Self.event(for: $0) }
-            let pattern = try CHHapticPattern(events: events, parameters: [])
-            try engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
-        } catch {
-            Self.logger.error("Haptic playback failed: \(error.localizedDescription, privacy: .public)")
+        let events = Self.beats(for: feedback).map { Self.event(for: $0) }
+        Task {
+            do {
+                // Async start: no main-thread block on a cold engine (auto-shutdown, background, reset);
+                // cheap when already running, so no reset/stopped handlers are needed.
+                try await engine.start()
+                let pattern = try CHHapticPattern(events: events, parameters: [])
+                try engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
+            } catch {
+                Self.logger.error("Haptic playback failed: \(error.localizedDescription, privacy: .public)")
+            }
         }
     }
 

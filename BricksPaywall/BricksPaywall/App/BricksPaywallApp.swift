@@ -22,6 +22,8 @@ struct BricksPaywallApp: App {
                 // Stub: the app has no screen behind the paywall.
                 onClose: { Self.logger.info("Paywall closed") }
             ))
+            // The design is light-only and the hero photo has a white background.
+            .preferredColorScheme(.light)
         }
     }
 

@@ -8,8 +8,8 @@ extension Color {
     /// Plan cards.
     static let backgroundSecondary = Color(light: Color(hex: 0xFFFFFF), dark: Color(hex: 0x1C1C1E))
 
-    /// Backdrop behind the hero photo (the photo has a white background).
-    static let backgroundHero = Color(light: Color(hex: 0xFDFDFD), dark: Color(hex: 0xFDFDFD))
+    /// Backdrop around the hero photo: the photo's own white, so the two blend on wide screens.
+    static let backgroundHero = Color(light: Color(hex: 0xFFFFFF), dark: Color(hex: 0xFFFFFF))
 
     // MARK: - Text
     /// Screen title.

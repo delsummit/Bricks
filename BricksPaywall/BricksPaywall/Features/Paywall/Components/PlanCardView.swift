@@ -21,6 +21,7 @@ struct PlanCardView: View {
             HStack(spacing: Layout.spacing) {
                 Image(isSelected ? ImageAsset.selectorChecked : ImageAsset.selectorEmpty)
                     .frame(width: Layout.selectorSize, height: Layout.selectorSize)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Layout.textSpacing) {
                     HStack(spacing: Layout.spacing) {
                         Text(option.title)
@@ -53,10 +54,17 @@ struct PlanCardView: View {
             }
             .contentShape(RoundedRectangle(cornerRadius: CornerRadius.card))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PlanCardButtonStyle())
         .opacity(isEnabled || isSelected ? 1 : Opacity.disabled)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// Like `.plain`, but without the automatic dimming when disabled (the selected card stays opaque).
+private struct PlanCardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? Opacity.pressed : 1)
     }
 }
 

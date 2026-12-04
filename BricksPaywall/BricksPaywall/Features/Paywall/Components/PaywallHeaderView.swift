@@ -5,8 +5,10 @@ struct PaywallHeaderView: View {
     private enum Layout {
         // Figma: "Background Image" frame 390x270.
         static let height: CGFloat = 270
-        // Figma: image 393x294 at y -55.
-        static let imageOffset: CGFloat = -55
+        // Figma: image 393x294 at y -55 inside the 1.77x-scaled group that is fitted to 390 pt, i.e. -31 pt on screen.
+        // Kept at the design size on every phone, so the bricks never grow into the title on wide screens.
+        static let imageWidth: CGFloat = 393
+        static let imageOffset: CGFloat = -31
         // Figma: gradient y 217...297, solid from 49.17 %.
         static let gradientHeight: CGFloat = 80
         static let gradientOffset: CGFloat = 27
@@ -20,7 +22,8 @@ struct PaywallHeaderView: View {
             .overlay(alignment: .top) {
                 Image(ImageAsset.paywallHero)
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFit()
+                    .frame(width: Layout.imageWidth)
                     .offset(y: Layout.imageOffset)
             }
             .overlay(alignment: .bottom) {
