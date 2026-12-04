@@ -14,19 +14,11 @@
 			remoteGlobalIDString = 63408B0730C27F9200530FF1;
 			remoteInfo = BricksPaywall;
 		};
-		63408B2030C27F9500530FF1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 63408B0030C27F9200530FF1 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 63408B0730C27F9200530FF1;
-			remoteInfo = BricksPaywall;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		63408B0830C27F9200530FF1 /* BricksPaywall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BricksPaywall.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		63408B1530C27F9500530FF1 /* BricksPaywallTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BricksPaywallTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		63408B1F30C27F9500530FF1 /* BricksPaywallUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BricksPaywallUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -38,11 +30,6 @@
 		63408B1830C27F9500530FF1 /* BricksPaywallTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BricksPaywallTests;
-			sourceTree = "<group>";
-		};
-		63408B2230C27F9500530FF1 /* BricksPaywallUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BricksPaywallUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -58,11 +45,6 @@
 			files = (
 			);
 		};
-		63408B1C30C27F9500530FF1 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			files = (
-			);
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -71,7 +53,6 @@
 			children = (
 				63408B0A30C27F9200530FF1 /* BricksPaywall */,
 				63408B1830C27F9500530FF1 /* BricksPaywallTests */,
-				63408B2230C27F9500530FF1 /* BricksPaywallUITests */,
 				63408B0930C27F9200530FF1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -81,7 +62,6 @@
 			children = (
 				63408B0830C27F9200530FF1 /* BricksPaywall.app */,
 				63408B1530C27F9500530FF1 /* BricksPaywallTests.xctest */,
-				63408B1F30C27F9500530FF1 /* BricksPaywallUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -128,27 +108,6 @@
 			productReference = 63408B1530C27F9500530FF1 /* BricksPaywallTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		63408B1E30C27F9500530FF1 /* BricksPaywallUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 63408B2D30C27F9500530FF1 /* Build configuration list for PBXNativeTarget "BricksPaywallUITests" */;
-			buildPhases = (
-				63408B1B30C27F9500530FF1 /* Sources */,
-				63408B1C30C27F9500530FF1 /* Frameworks */,
-				63408B1D30C27F9500530FF1 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				63408B2130C27F9500530FF1 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				63408B2230C27F9500530FF1 /* BricksPaywallUITests */,
-			);
-			name = BricksPaywallUITests;
-			productName = BricksPaywallUITests;
-			productReference = 63408B1F30C27F9500530FF1 /* BricksPaywallUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -163,10 +122,6 @@
 						CreatedOnToolsVersion = 27.0;
 					};
 					63408B1430C27F9500530FF1 = {
-						CreatedOnToolsVersion = 27.0;
-						TestTargetID = 63408B0730C27F9200530FF1;
-					};
-					63408B1E30C27F9500530FF1 = {
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = 63408B0730C27F9200530FF1;
 					};
@@ -188,7 +143,6 @@
 			targets = (
 				63408B0730C27F9200530FF1 /* BricksPaywall */,
 				63408B1430C27F9500530FF1 /* BricksPaywallTests */,
-				63408B1E30C27F9500530FF1 /* BricksPaywallUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -200,11 +154,6 @@
 			);
 		};
 		63408B1330C27F9500530FF1 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			files = (
-			);
-		};
-		63408B1D30C27F9500530FF1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -222,11 +171,6 @@
 			files = (
 			);
 		};
-		63408B1B30C27F9500530FF1 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			files = (
-			);
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -234,11 +178,6 @@
 			isa = PBXTargetDependency;
 			target = 63408B0730C27F9200530FF1 /* BricksPaywall */;
 			targetProxy = 63408B1630C27F9500530FF1 /* PBXContainerItemProxy */;
-		};
-		63408B2130C27F9500530FF1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 63408B0730C27F9200530FF1 /* BricksPaywall */;
-			targetProxy = 63408B2030C27F9500530FF1 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -296,7 +235,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -354,7 +293,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -474,46 +413,6 @@
 			};
 			name = Release;
 		};
-		63408B2E30C27F9500530FF1 /* Debug configuration for PBXNativeTarget "BricksPaywallUITests" */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4QHZ94TSC9;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.summit.BricksPaywallUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BricksPaywall;
-			};
-			name = Debug;
-		};
-		63408B2F30C27F9500530FF1 /* Release configuration for PBXNativeTarget "BricksPaywallUITests" */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4QHZ94TSC9;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.summit.BricksPaywallUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BricksPaywall;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -538,14 +437,6 @@
 			buildConfigurations = (
 				63408B2B30C27F9500530FF1 /* Debug configuration for PBXNativeTarget "BricksPaywallTests" */,
 				63408B2C30C27F9500530FF1 /* Release configuration for PBXNativeTarget "BricksPaywallTests" */,
-			);
-			defaultConfigurationName = Release;
-		};
-		63408B2D30C27F9500530FF1 /* Build configuration list for PBXNativeTarget "BricksPaywallUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				63408B2E30C27F9500530FF1 /* Debug configuration for PBXNativeTarget "BricksPaywallUITests" */,
-				63408B2F30C27F9500530FF1 /* Release configuration for PBXNativeTarget "BricksPaywallUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};

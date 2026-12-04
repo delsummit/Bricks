@@ -21,6 +21,36 @@
         }
       }
     },
+    "alert.nothing_to_restore.message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't find any previous purchases for this Apple ID."
+          }
+        }
+      }
+    },
+    "alert.nothing_to_restore.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to Restore"
+          }
+        }
+      }
+    },
+    "alert.ok" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "alert.purchase_failed.message" : {
       "localizations" : {
         "en" : {
@@ -61,6 +91,26 @@
         }
       }
     },
+    "alert.restore_succeeded.message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your subscription is active again."
+          }
+        }
+      }
+    },
+    "alert.restore_succeeded.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription Restored"
+          }
+        }
+      }
+    },
     "alert.try_again" : {
       "localizations" : {
         "en" : {
@@ -87,26 +137,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacy Policy"
-          }
-        }
-      }
-    },
-    "legal.restore.body" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We checked the App Store for purchases made with this Apple ID.\n\nActive subscriptions are restored automatically on every device signed in with the same Apple ID.\n\nIf something is missing, contact support@bricks.example and we will help you out."
-          }
-        }
-      }
-    },
-    "legal.restore.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Purchases"
           }
         }
       }
@@ -241,6 +271,16 @@
         }
       }
     },
+    "paywall.cta.start_trial" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Free Trial"
+          }
+        }
+      }
+    },
     "paywall.cta.subscribed" : {
       "localizations" : {
         "en" : {
@@ -317,6 +357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yearly"
+          }
+        }
+      }
+    },
+    "paywall.restore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
           }
         }
       }

@@ -5,7 +5,10 @@ enum PurchaseOutcome { case success, failure }
 
 enum PurchaseError: Error { case storeUnavailable }
 
-/// Simulates a StoreKit purchase: waits `latency`, then plays the next scripted outcome. The last outcome repeats; an empty script succeeds.
+enum RestoreOutcome { case restored, nothingToRestore }
+
+/// Simulates StoreKit. A purchase waits `latency`, then plays the next scripted outcome: the last outcome repeats, an empty script succeeds.
+/// A restore waits `latency`, then finds a subscription only if a purchase through this service has succeeded.
 final class PurchaseService {
     static let defaultLatency: Duration = .milliseconds(1500)
 
@@ -13,6 +16,7 @@ final class PurchaseService {
 
     private let latency: Duration
     private var script: [PurchaseOutcome]
+    private var hasActiveSubscription = false
 
     init(script: [PurchaseOutcome], latency: Duration = PurchaseService.defaultLatency) {
         self.script = script
@@ -24,6 +28,14 @@ final class PurchaseService {
         let outcome = nextOutcome()
         Self.logger.debug("Purchase of \(String(describing: plan.id), privacy: .public): \(String(describing: outcome), privacy: .public)")
         if outcome == .failure { throw PurchaseError.storeUnavailable }
+        hasActiveSubscription = true
+    }
+
+    func restore() async -> RestoreOutcome {
+        try? await Task.sleep(for: latency)
+        let outcome: RestoreOutcome = hasActiveSubscription ? .restored : .nothingToRestore
+        Self.logger.debug("Restore: \(String(describing: outcome), privacy: .public)")
+        return outcome
     }
 
     private func nextOutcome() -> PurchaseOutcome {

@@ -5,7 +5,9 @@ enum L10n {
         static var title: String { String(localized: "paywall.title") }
         static var subtitle: String { String(localized: "paywall.subtitle") }
         static var continueButton: String { String(localized: "paywall.cta.continue") }
+        static var startTrialButton: String { String(localized: "paywall.cta.start_trial") }
         static var subscribedButton: String { String(localized: "paywall.cta.subscribed") }
+        static var restore: String { String(localized: "paywall.restore") }
         static var renewalTerms: String { String(localized: "paywall.terms.renewal") }
         static var cancellationTerms: String { String(localized: "paywall.terms.cancellation") }
         static var close: String { String(localized: "paywall.close") }
@@ -49,16 +51,19 @@ enum L10n {
         static var purchaseFailedMessage: String { String(localized: "alert.purchase_failed.message") }
         static var purchaseSucceededTitle: String { String(localized: "alert.purchase_succeeded.title") }
         static var purchaseSucceededMessage: String { String(localized: "alert.purchase_succeeded.message") }
+        static var restoreSucceededTitle: String { String(localized: "alert.restore_succeeded.title") }
+        static var restoreSucceededMessage: String { String(localized: "alert.restore_succeeded.message") }
+        static var nothingToRestoreTitle: String { String(localized: "alert.nothing_to_restore.title") }
+        static var nothingToRestoreMessage: String { String(localized: "alert.nothing_to_restore.message") }
         static var tryAgain: String { String(localized: "alert.try_again") }
         static var cancel: String { String(localized: "alert.cancel") }
         static var done: String { String(localized: "alert.done") }
+        static var ok: String { String(localized: "alert.ok") }
     }
 
     enum Legal {
-        static var restorePurchasesTitle: String { String(localized: "legal.restore.title") }
         static var termsOfUseTitle: String { String(localized: "legal.terms.title") }
         static var privacyPolicyTitle: String { String(localized: "legal.privacy.title") }
-        static var restorePurchasesBody: String { String(localized: "legal.restore.body") }
         static var termsOfUseBody: String { String(localized: "legal.terms.body") }
         static var privacyPolicyBody: String { String(localized: "legal.privacy.body") }
 

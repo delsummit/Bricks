@@ -39,8 +39,10 @@ struct PaywallView: View {
             case .purchaseFailed:
                 Button(L10n.Alert.tryAgain) { Task { await viewModel.purchase() } }
                 Button(L10n.Alert.cancel, role: .cancel) {}
-            case .purchaseSucceeded:
+            case .purchaseSucceeded, .restoreSucceeded:
                 Button(L10n.Alert.done) { viewModel.close() }
+            case .nothingToRestore:
+                Button(L10n.Alert.ok, role: .cancel) {}
             }
         } message: {
             Text($0.message)
@@ -93,8 +95,13 @@ struct PaywallView: View {
             }
             .padding(.horizontal, Layout.horizontalInset)
 
-            LegalLinksView(documents: viewModel.documents, onSelect: viewModel.openDocument)
-                .disabled(viewModel.isPurchasing)
+            LegalLinksView(
+                documents: viewModel.documents,
+                isRestoring: viewModel.isRestoring,
+                onRestore: { Task { await viewModel.restore() } },
+                onSelect: viewModel.openDocument
+            )
+            .disabled(viewModel.isBusy)
         }
     }
 
@@ -118,8 +125,8 @@ struct PaywallView: View {
         .padding(.trailing, Layout.closeTrailingInset - Layout.closeHitInset)
         .offset(y: -Layout.closeHitInset)
         .accessibilityLabel(L10n.Paywall.close)
-        .disabled(viewModel.isPurchasing)
-        .opacity(viewModel.isPurchasing ? Opacity.disabled : 1)
+        .disabled(viewModel.isBusy)
+        .opacity(viewModel.isBusy ? Opacity.disabled : 1)
     }
 }
 

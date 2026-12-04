@@ -19,10 +19,15 @@ final class PaywallViewModel: ObservableObject {
     private let onClose: () -> Void
 
     var isPurchasing: Bool { purchaseState == .purchasing }
+    var isRestoring: Bool { purchaseState == .restoring }
+    /// A purchase or a restore is in flight: navigation and closing are blocked.
+    var isBusy: Bool { isPurchasing || isRestoring }
     var canSelectPlan: Bool { purchaseState == .idle }
     var canPurchase: Bool { purchaseState == .idle && selectedPlanID != nil }
     var ctaTitle: String {
-        purchaseState == .purchased ? L10n.Paywall.subscribedButton : L10n.Paywall.continueButton
+        if purchaseState == .purchased { return L10n.Paywall.subscribedButton }
+        if selectedPlan?.freeTrialDays != nil { return L10n.Paywall.startTrialButton }
+        return L10n.Paywall.continueButton
     }
     var isAlertPresented: Bool {
         get { alert != nil }
@@ -54,7 +59,7 @@ final class PaywallViewModel: ObservableObject {
     }
 
     func purchase() async {
-        guard canPurchase, let plan = plans.first(where: { $0.id == selectedPlanID }) else { return }
+        guard canPurchase, let plan = selectedPlan else { return }
         purchaseState = .purchasing
         do {
             try await purchaseService.purchase(plan)
@@ -68,18 +73,38 @@ final class PaywallViewModel: ObservableObject {
         }
     }
 
+    /// A found subscription activates the paywall's purchased state; otherwise the state before the restore comes back.
+    func restore() async {
+        guard !isBusy else { return }
+        let previousState = purchaseState
+        purchaseState = .restoring
+        switch await purchaseService.restore() {
+        case .restored:
+            purchaseState = .purchased
+            haptics.play(.success)
+            alert = .restoreSucceeded
+        case .nothingToRestore:
+            purchaseState = previousState
+            alert = .nothingToRestore
+        }
+    }
+
     func openDocument(_ kind: LegalDocumentKind) {
-        guard !isPurchasing else { return }
+        guard !isBusy else { return }
         path.append(kind)
     }
 
     func close() {
-        guard !isPurchasing else { return }
+        guard !isBusy else { return }
         onClose()
     }
 
     func makeDocumentViewModel(for kind: LegalDocumentKind) -> LegalDocumentViewModel {
         LegalDocumentViewModel(kind: kind, service: documentService)
+    }
+
+    private var selectedPlan: SubscriptionPlan? {
+        plans.first { $0.id == selectedPlanID }
     }
 
     private static func option(

@@ -18,14 +18,15 @@ import Testing
     private func makeSUT(
         script: [PurchaseOutcome] = [.success],
         latency: Duration = .zero,
-        plans: [SubscriptionPlan]? = nil
+        plans: [SubscriptionPlan]? = nil,
+        purchaseService: PurchaseService? = nil
     ) -> SUT {
         let haptics = HapticsSpy()
         let closes = CloseCounter()
         let locale = Locale(identifier: "en_US")
         let viewModel = PaywallViewModel(
             plans: plans ?? SubscriptionPlan.catalog,
-            purchaseService: PurchaseService(script: script, latency: latency),
+            purchaseService: purchaseService ?? PurchaseService(script: script, latency: latency),
             documentService: LegalDocumentService(latency: .zero),
             haptics: haptics,
             priceFormatter: PriceFormatter(locale: locale),
@@ -69,6 +70,21 @@ import Testing
         sut.viewModel.selectPlan(.monthly)
         #expect(sut.viewModel.selectedPlanID == .monthly)
         #expect(sut.haptics.played == [.selection])
+    }
+
+    @Test func ctaOffersFreeTrialOnlyForPlanWithTrial() {
+        let vm = makeSUT().viewModel
+        vm.selectPlan(.monthly)
+        #expect(vm.ctaTitle == "Start Free Trial")
+        vm.selectPlan(.yearly)
+        #expect(vm.ctaTitle == "Continue")
+    }
+
+    @Test func ctaSaysSubscribedAfterBuyingTrialPlan() async {
+        let vm = makeSUT().viewModel
+        vm.selectPlan(.monthly)
+        await vm.purchase()
+        #expect(vm.ctaTitle == "Subscribed")
     }
 
     @Test func selectingCurrentPlanIsSilent() {
@@ -126,6 +142,7 @@ import Testing
         vm.openDocument(.termsOfUse)
         vm.close()
         await vm.purchase()
+        await vm.restore()
 
         #expect(vm.selectedPlanID == .yearly)
         #expect(sut.haptics.played.isEmpty)
@@ -135,6 +152,67 @@ import Testing
 
         await task.value
         #expect(vm.purchaseState == .purchased)
+    }
+
+    @Test func restoreWithNothingToRestoreKeepsPaywallOpen() async {
+        let sut = makeSUT()
+        let vm = sut.viewModel
+        await vm.restore()
+        #expect(vm.purchaseState == .idle)
+        #expect(vm.alert == .nothingToRestore)
+        #expect(sut.haptics.played.isEmpty)
+        #expect(vm.canPurchase)
+    }
+
+    @Test func restoreActivatesEarlierPurchase() async throws {
+        let service = PurchaseService(script: [.success], latency: .zero)
+        try await service.purchase(.yearly) // bought in an earlier session
+        let sut = makeSUT(purchaseService: service)
+        let vm = sut.viewModel
+        await vm.restore()
+        #expect(vm.purchaseState == .purchased)
+        #expect(vm.alert == .restoreSucceeded)
+        #expect(vm.ctaTitle == "Subscribed")
+        #expect(sut.haptics.played == [.success])
+        #expect(!vm.canPurchase)
+    }
+
+    @Test func restoreAfterPurchaseKeepsSubscription() async {
+        let sut = makeSUT(script: [.success])
+        let vm = sut.viewModel
+        await vm.purchase()
+        vm.isAlertPresented = false
+        await vm.restore()
+        #expect(vm.purchaseState == .purchased)
+        #expect(vm.alert == .restoreSucceeded)
+    }
+
+    @Test func inputIsIgnoredWhileRestoring() async {
+        let sut = makeSUT(latency: .milliseconds(200))
+        let vm = sut.viewModel
+        let task = Task { await vm.restore() }
+        var attempts = 0
+        while !vm.isRestoring && attempts < 1000 {
+            await Task.yield()
+            attempts += 1
+        }
+        #expect(vm.isRestoring)
+
+        vm.selectPlan(.monthly)
+        vm.openDocument(.termsOfUse)
+        vm.close()
+        await vm.purchase()
+        await vm.restore()
+
+        #expect(vm.selectedPlanID == .yearly)
+        #expect(sut.haptics.played.isEmpty)
+        #expect(vm.path.isEmpty)
+        #expect(sut.closes.count == 0)
+        #expect(vm.isRestoring)
+
+        await task.value
+        #expect(vm.purchaseState == .idle)
+        #expect(vm.alert == .nothingToRestore)
     }
 
     @Test func inputIsIgnoredAfterPurchase() async {

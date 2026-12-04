@@ -17,6 +17,8 @@ struct PurchaseButton: View {
         Button(action: action) {
             ZStack {
                 Text(title).lineLimit(1).minimumScaleFactor(Layout.minimumTextScale).opacity(isLoading ? 0 : 1)
+                    // The plan switch is animated; the title is swapped instantly.
+                    .animation(nil, value: title)
                 if isLoading {
                     ProgressView()
                         .tint(.textOnAccent)
