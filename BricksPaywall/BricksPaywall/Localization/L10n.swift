@@ -1,6 +1,13 @@
 import Foundation
 
 enum L10n {
+    enum Home {
+        static var title: String { String(localized: "home.title") }
+        static var subscriptionActive: String { String(localized: "home.status.active") }
+        static var noSubscription: String { String(localized: "home.status.inactive") }
+        static var openPaywall: String { String(localized: "home.open_paywall") }
+    }
+
     enum Paywall {
         static var title: String { String(localized: "paywall.title") }
         static var subtitle: String { String(localized: "paywall.subtitle") }

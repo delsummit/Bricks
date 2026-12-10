@@ -49,7 +49,12 @@ final class PaywallViewModel: ObservableObject {
         self.haptics = haptics
         self.onClose = onClose
         self.planOptions = plans.map { Self.option(for: $0, priceFormatter: priceFormatter, percentFormatter: percentFormatter) }
-        self.selectedPlanID = plans.first(where: \.isBestValue)?.id ?? plans.first?.id
+        if let activePlanID = purchaseService.activePlanID {
+            self.selectedPlanID = activePlanID
+            self.purchaseState = .purchased
+        } else {
+            self.selectedPlanID = plans.first(where: \.isBestValue)?.id ?? plans.first?.id
+        }
     }
 
     func selectPlan(_ id: SubscriptionPlan.ID) {

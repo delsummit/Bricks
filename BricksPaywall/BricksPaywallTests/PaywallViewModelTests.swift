@@ -175,9 +175,10 @@ import Testing
 
     @Test func restoreActivatesEarlierPurchase() async throws {
         let service = StubPurchaseService(script: [.success], latency: .zero)
-        try await service.purchase(.yearly) // bought in an earlier session
         let sut = makeSUT(purchaseService: service)
         let vm = sut.viewModel
+        #expect(vm.purchaseState == .idle)
+        try await service.purchase(.yearly) // bought outside this paywall
         await vm.restore()
         #expect(vm.purchaseState == .purchased)
         #expect(vm.alert == .restoreSucceeded)
