@@ -16,10 +16,10 @@ final class LegalDocumentViewModel: ObservableObject {
     let title: String
 
     private let kind: LegalDocumentKind
-    private let service: LegalDocumentService
+    private let service: LegalDocumentProviding
     private let dateFormatter: DocumentDateFormatter
 
-    init(kind: LegalDocumentKind, service: LegalDocumentService, dateFormatter: DocumentDateFormatter = DocumentDateFormatter()) {
+    init(kind: LegalDocumentKind, service: LegalDocumentProviding, dateFormatter: DocumentDateFormatter = DocumentDateFormatter()) {
         self.kind = kind
         self.service = service
         self.dateFormatter = dateFormatter
