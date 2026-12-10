@@ -7,7 +7,7 @@ import Testing
     private func makeSUT(_ kind: LegalDocumentKind) -> LegalDocumentViewModel {
         LegalDocumentViewModel(
             kind: kind,
-            service: LegalDocumentService(latency: .zero),
+            service: StubLegalDocumentService(latency: .zero),
             dateFormatter: DocumentDateFormatter(locale: Locale(identifier: "en_US"))
         )
     }

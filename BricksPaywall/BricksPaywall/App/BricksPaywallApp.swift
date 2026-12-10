@@ -14,8 +14,8 @@ struct BricksPaywallApp: App {
         WindowGroup {
             PaywallView(viewModel: PaywallViewModel(
                 plans: SubscriptionPlan.catalog,
-                purchaseService: PurchaseService(script: Self.purchaseScript),
-                documentService: LegalDocumentService(),
+                purchaseService: StubPurchaseService(script: Self.purchaseScript),
+                documentService: StubLegalDocumentService(),
                 haptics: HapticsEngine(),
                 priceFormatter: PriceFormatter(locale: StubStorefront.locale),
                 percentFormatter: PercentFormatter(locale: StubStorefront.locale),

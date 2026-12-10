@@ -144,8 +144,8 @@ private extension View {
 #Preview {
     PaywallView(viewModel: PaywallViewModel(
         plans: SubscriptionPlan.catalog,
-        purchaseService: PurchaseService(script: [.success]),
-        documentService: LegalDocumentService(),
+        purchaseService: StubPurchaseService(script: [.success]),
+        documentService: StubLegalDocumentService(),
         haptics: HapticsEngine(),
         priceFormatter: PriceFormatter(locale: StubStorefront.locale),
         percentFormatter: PercentFormatter(locale: StubStorefront.locale),
