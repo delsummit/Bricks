@@ -6,7 +6,7 @@ struct PurchaseButton: View {
         static let horizontalPadding: CGFloat = 40
         static let verticalPadding: CGFloat = 16
         /// Keeps the CTA label on one line at the largest text sizes.
-        static let minimumTextScale: CGFloat = 0.8
+        static let minimumTextScale: CGFloat = 0.7
     }
 
     let title: String

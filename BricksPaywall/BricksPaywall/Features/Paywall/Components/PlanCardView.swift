@@ -45,7 +45,8 @@ struct PlanCardView: View {
                                 if index > 0, !isAccessibilitySize {
                                     Image(ImageAsset.separatorVertical).accessibilityHidden(true)
                                 }
-                                Text(detail)
+                                // Without it the stacks can cut a detail to one line instead of wrapping it.
+                                Text(detail).fixedSize(horizontal: false, vertical: true)
                             }
                         }
                         .font(Typography.footnote)
@@ -97,6 +98,8 @@ private struct BadgeView: View {
             .textCase(.uppercase)
             .font(Typography.badge(size: fontSize))
             .foregroundStyle(.textOnAccent)
+            // Wraps like the plan details instead of being cut.
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, Layout.horizontalPadding)
             .padding(.vertical, Layout.verticalPadding)
             .background(Color.accentPositive, in: RoundedRectangle(cornerRadius: CornerRadius.badge))

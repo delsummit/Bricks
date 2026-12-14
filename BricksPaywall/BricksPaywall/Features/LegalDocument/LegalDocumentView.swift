@@ -48,7 +48,7 @@ struct LegalDocumentView: View {
     NavigationStack {
         LegalDocumentView(viewModel: LegalDocumentViewModel(
             kind: .termsOfUse,
-            service: LegalDocumentService()
+            service: StubLegalDocumentService()
         ))
     }
 }

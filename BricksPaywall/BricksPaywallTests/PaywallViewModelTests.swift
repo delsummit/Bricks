@@ -19,15 +19,15 @@ import Testing
         script: [PurchaseOutcome] = [.success],
         latency: Duration = .zero,
         plans: [SubscriptionPlan]? = nil,
-        purchaseService: PurchaseService? = nil
+        purchaseService: PurchaseServicing? = nil
     ) -> SUT {
         let haptics = HapticsSpy()
         let closes = CloseCounter()
         let locale = Locale(identifier: "en_US")
         let viewModel = PaywallViewModel(
             plans: plans ?? SubscriptionPlan.catalog,
-            purchaseService: purchaseService ?? PurchaseService(script: script, latency: latency),
-            documentService: LegalDocumentService(latency: .zero),
+            purchaseService: purchaseService ?? StubPurchaseService(script: script, latency: latency),
+            documentService: StubLegalDocumentService(latency: .zero),
             haptics: haptics,
             priceFormatter: PriceFormatter(locale: locale),
             percentFormatter: PercentFormatter(locale: locale),
@@ -105,6 +105,15 @@ import Testing
         #expect(!vm.canSelectPlan)
     }
 
+    @Test(arguments: [SubscriptionPlan.ID.yearly, .monthly])
+    func purchasePassesSelectedPlanToService(planID: SubscriptionPlan.ID) async {
+        let service = PurchaseServiceSpy()
+        let vm = makeSUT(purchaseService: service).viewModel
+        vm.selectPlan(planID)
+        await vm.purchase()
+        #expect(service.purchasedPlans.map(\.id) == [planID])
+    }
+
     @Test func failedPurchase() async {
         let sut = makeSUT(script: [.failure])
         let vm = sut.viewModel
@@ -165,10 +174,11 @@ import Testing
     }
 
     @Test func restoreActivatesEarlierPurchase() async throws {
-        let service = PurchaseService(script: [.success], latency: .zero)
-        try await service.purchase(.yearly) // bought in an earlier session
+        let service = StubPurchaseService(script: [.success], latency: .zero)
         let sut = makeSUT(purchaseService: service)
         let vm = sut.viewModel
+        #expect(vm.purchaseState == .idle)
+        try await service.purchase(.yearly) // bought outside this paywall
         await vm.restore()
         #expect(vm.purchaseState == .purchased)
         #expect(vm.alert == .restoreSucceeded)
